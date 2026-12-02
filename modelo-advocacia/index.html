@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Advocacia | Site modelo</title>
+<meta name="description" content="Advocacia e consultoria jurídica. Atendimento presencial e online.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sóbrio, formal e acolhedor; poucas cores, muito respiro, acabamento fino
+   IDEA: papel timbrado e fachada de tribunal clássico, ao entardecer
+   PICTURE: fachada com colunas, frontão e escadaria, iluminada por luz dourada, ocupando a capa
+   COLOUR and TYPE: vinho profundo dominante, pedra clara como apoio, latão como acento; Cormorant Garamond + Source Sans 3
+   LAYOUT: capa vinho em largura total, frase do escritório, áreas, sobre, etapas, dúvidas, contato, rodapé completo */
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f1ed,#14100f);--card:light-dark(#fff,#1d1715);--ink:light-dark(#1c1715,#f1ebe6);
+--mute:light-dark(#625954,#b8ada6);--line:light-dark(#e0d8d0,#372d29);--stone:light-dark(#ebe5de,#211a18);
+--wine:#4a1222;--wine2:#62192d;--wine3:#2c0913;--brass:#c39a5c;--brass2:light-dark(#8a6430,#d4ad72)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Source Sans 3",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;text-wrap:balance;margin:0;letter-spacing:-.01em}
+.wrap{max-width:1200px;margin:0 auto}
+.band{padding:clamp(56px,7vw,104px) max(5vw,18px)}
+/* navegação */
+header{position:fixed;inset:0 0 auto;z-index:20;transition:background .3s,box-shadow .3s}
+header.solid{background:color-mix(in srgb,var(--wine3) 94%,transparent);backdrop-filter:blur(10px);box-shadow:0 1px 0 rgba(255,255,255,.08)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px max(5vw,18px);max-width:1290px;margin:0 auto;color:#fff}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.seal{width:40px;height:40px;flex:none}
+.brand b{font-family:"Cormorant Garamond",Georgia,serif;font-size:22px;font-weight:700;line-height:1.05;display:block}
+.brand small{display:block;font-size:12px;color:#e3c9cf;margin-top:2px}
+.links{display:flex;gap:26px;font-size:15px}
+.links a{text-decoration:none;color:#ead7db;padding:6px 0;border-bottom:1px solid transparent}
+.links a:hover{color:#fff;border-color:var(--brass)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 26px;border-radius:999px;text-decoration:none;font-weight:600;border:0;cursor:pointer;font-size:16px;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn svg{width:20px;height:20px;flex:none}
+.gold{background:var(--brass);color:#241008}.gold:hover{background:#d3ab6e}
+.line{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4)}.line:hover{border-color:#fff}
+.dark{background:var(--wine);color:#fff}.dark:hover{background:var(--wine2)}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--brass);outline-offset:3px}
+/* capa */
+.hero{background:radial-gradient(120% 90% at 85% 10%,#7a2a3c 0%,var(--wine) 45%,var(--wine3) 100%);color:#fff;padding-top:clamp(120px,13vw,160px);padding-bottom:0;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(24px,4vw,56px);align-items:end}
+.hero .txt{padding-bottom:clamp(48px,7vw,96px)}
+.kicker{display:flex;align-items:center;gap:12px;color:#e8cfa6;font-weight:500;margin:0 0 18px;font-size:16px}
+.kicker::before{content:"";width:34px;height:1px;background:var(--brass)}
+.hero h1{font-size:clamp(42px,5.6vw,68px);font-weight:700}
+.hero .lead{font-size:clamp(18px,1.6vw,20px);color:#efdde1;max-width:32em;margin:22px 0 32px}
+.acts{display:flex;gap:12px;flex-wrap:wrap}
+.facts{display:flex;gap:clamp(18px,3vw,40px);flex-wrap:wrap;margin-top:40px;padding-top:24px;border-top:1px solid rgba(255,255,255,.16);font-size:15px;color:#e3c9cf}
+.facts b{display:block;color:#fff;font-size:16px;font-weight:600}
+.pic{align-self:end}.pic svg{width:100%;height:auto;display:block}
+/* frase */
+.quote{text-align:center;max-width:860px;margin:0 auto}
+.quote svg{width:42px;height:42px;color:var(--brass2);margin-bottom:10px}
+.quote p{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:500;font-size:clamp(28px,3.4vw,42px);line-height:1.2;margin:0;text-wrap:balance}
+.quote span{display:block;margin-top:18px;color:var(--mute);font-size:15px}
+/* títulos de seção */
+.sec-h{max-width:660px;margin-bottom:44px}
+.sec-h h2{font-size:clamp(36px,4.2vw,52px)}
+.sec-h p{color:var(--mute);margin:14px 0 0;font-size:18px}
+.eyebrow{color:var(--brass2);font-weight:600;font-size:15px;margin:0 0 10px}
+/* áreas */
+.alt{background:var(--stone)}
+.areas{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.area{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:30px 28px;transition:transform .25s,box-shadow .25s,border-color .25s}
+.area:hover{transform:translateY(-4px);box-shadow:0 18px 40px -18px rgba(74,18,34,.45);border-color:var(--brass)}
+.ic{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--brass) 16%,transparent);color:var(--brass2);margin-bottom:18px}
+.ic svg{width:28px;height:28px}
+.area h3{font-size:28px;margin-bottom:10px}.area p{margin:0;color:var(--mute);font-size:16px}
+/* sobre */
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,88px);align-items:center}
+.doc{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(24px,4vw,44px);box-shadow:0 30px 60px -30px rgba(44,9,19,.35);position:relative}
+.doc svg{width:100%;height:auto;display:block}
+.vals{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:18px}
+.vals li{display:grid;grid-template-columns:28px 1fr;gap:14px}
+.vals svg{width:24px;height:24px;color:var(--brass2);margin-top:3px}
+.vals b{display:block;font-size:18px}.vals span{color:var(--mute)}
+/* etapas */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;position:relative}
+.steps::before{content:"";position:absolute;top:28px;left:8%;right:8%;height:1px;background:var(--line)}
+.steps li{position:relative;text-align:center;padding:0 8px}
+.dot{width:56px;height:56px;border-radius:50%;background:var(--wine);color:#fff;display:grid;place-items:center;margin:0 auto 18px;box-shadow:0 0 0 8px var(--bg)}
+.dot svg{width:24px;height:24px}
+.steps h3{font-size:27px;margin-bottom:8px}.steps p{margin:0;color:var(--mute)}
+/* dúvidas */
+.faqw{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px);align-items:start}
+.faq{display:grid;gap:12px}
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:0 24px;transition:border-color .2s}
+details[open]{border-color:var(--brass)}
+summary{cursor:pointer;list-style:none;padding:20px 0;font-weight:600;font-size:17px;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:44px}
+summary::after{content:"+";font-size:26px;line-height:1;color:var(--brass2);flex:none}details[open] summary::after{content:"−"}
+summary::-webkit-details-marker{display:none}details p{margin:0 0 20px;color:var(--mute)}
+/* contato */
+.contact{background:radial-gradient(100% 120% at 0% 100%,#6b2236 0%,var(--wine) 50%,var(--wine3) 100%);color:#fff;position:relative;overflow:hidden}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,64px);align-items:center;position:relative}
+.contact h2{font-size:clamp(38px,4.6vw,58px)}
+.contact p{color:#efd8dd;font-size:18px;margin:16px 0 28px}
+.card2{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:22px;padding:28px;display:grid;gap:18px}
+.card2 div{display:grid;grid-template-columns:24px 1fr;gap:14px;align-items:start}
+.card2 svg{width:22px;height:22px;color:var(--brass);margin-top:2px}
+.card2 span{display:block;color:#dcb9c1;font-size:14px}.card2 b{font-weight:600;font-size:17px}
+.deco{position:absolute;right:-60px;bottom:-80px;width:360px;opacity:.08;pointer-events:none}
+/* rodapé */
+footer{background:var(--wine3);color:#d9bfc5;padding:44px max(5vw,18px) 28px}
+.fgrid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:32px}
+footer h4{color:#fff;font-size:15px;margin:0 0 12px;font-weight:600}
+footer a{text-decoration:none}footer a:hover{color:#fff}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:15px}
+.fbrand b{font-family:"Cormorant Garamond",Georgia,serif;font-size:26px;color:#fff;display:block;margin-bottom:8px}
+.fbot{max-width:1200px;margin:32px auto 0;padding-top:20px;border-top:1px solid rgba(255,255,255,.12);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px}
+.float{position:fixed;right:18px;bottom:18px;z-index:30;width:60px;height:60px;border-radius:50%;background:#1f9d55;color:#fff;display:grid;place-items:center;box-shadow:0 12px 30px rgba(0,0,0,.3);transition:transform .2s}
+.float:hover{transform:scale(1.06)}.float svg{width:32px;height:32px}
+.rise{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}.rise.d{animation-delay:.15s}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.rise{animation:none}html{scroll-behavior:auto}.area,.btn{transition:none}}
+/* editor (só em #editar) */
+#ed{display:none;position:fixed;inset:auto 16px 16px auto;z-index:40;width:min(380px,calc(100vw - 32px));max-height:85vh;overflow:auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+#ed.on{display:block}#ed h3{font-size:26px;margin-bottom:6px}#ed p{font-size:14px;color:var(--mute);margin:0 0 12px}
+#ed label{display:block;font-size:14px;font-weight:600;margin:10px 0 4px}
+#ed input{width:100%;font:16px "Source Sans 3",sans-serif;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+#ed .row{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+#out{font-size:13px;word-break:break-all;margin-top:10px;color:var(--mute)}
+@media(max-width:900px){.hero .wrap,.about,.faqw,.contact .wrap{grid-template-columns:minmax(0,1fr)}.links{display:none}.hero .txt{padding-bottom:12px}.pic{max-width:560px;margin:0 auto;width:100%}.fgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fbrand{grid-column:1/-1}}
+@media(max-width:700px){.steps{grid-template-columns:minmax(0,1fr);gap:28px}.steps::before{display:none}.steps li{text-align:left;display:grid;grid-template-columns:56px 1fr;gap:16px}.dot{margin:0}}
+@media(max-width:600px){.nav .btn{display:none}.brand small{display:none}.hero h1{font-size:clamp(36px,10vw,46px)}.acts .btn{flex:1 1 100%}.fgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header id="top"><div class="nav">
+<a class="brand" href="#inicio"><svg class="seal" viewBox="0 0 40 40" fill="none" stroke="#c39a5c" stroke-width="1.4"><circle cx="20" cy="20" r="18.5"/><circle cx="20" cy="20" r="15"/><path d="M20 10v19M13 14h14M14 14l-3.5 7h7zM26 14l-3.5 7h7zM15 29h10" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b class="bn">Duarte &amp; Ribeiro</b><small>Advocacia e consultoria jurídica</small></span></a>
+<nav class="links"><a href="#areas">Áreas de atuação</a><a href="#sobre">O escritório</a><a href="#atendimento">Como atendemos</a><a href="#contato">Contato</a></nav>
+<a class="btn gold wa" href="#contato"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#wa"/></svg>Fale conosco</a>
+</div></header>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wa" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2l-.4-.3Z"/></symbol></svg>
+
+<main id="inicio">
+<section class="band hero"><div class="wrap">
+<div class="txt rise">
+<p class="kicker" id="kick">Advocacia em Goiânia e região</p>
+<h1 class="bn-full">Duarte &amp; Ribeiro Advocacia</h1>
+<p class="lead">Atendimento próximo e claro em cada etapa do seu caso. Você entende seus direitos, as opções disponíveis e o caminho mais seguro antes de tomar qualquer decisão.</p>
+<div class="acts">
+<a class="btn gold wa" href="#contato"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#wa"/></svg>Agendar atendimento</a>
+<a class="btn line" href="#areas">Áreas de atuação</a>
+</div>
+<div class="facts"><div><b>Presencial e online</b>Atendimento onde for melhor para você</div><div><b>Retorno rápido</b>Pelo WhatsApp</div><div id="oabf" hidden><b>Inscrição</b><span id="oabt"></span></div></div>
+</div>
+<div class="pic rise d" aria-hidden="true">
+<svg viewBox="0 0 560 470">
+<defs>
+<linearGradient id="st" x1="0" x2="1"><stop offset="0" stop-color="#e6dccd"/><stop offset=".5" stop-color="#fbf7f1"/><stop offset="1" stop-color="#cdbda8"/></linearGradient>
+<linearGradient id="ped" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf6ee"/><stop offset="1" stop-color="#e2d5c3"/></linearGradient>
+<linearGradient id="shadow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a050b" stop-opacity=".55"/><stop offset="1" stop-color="#1a050b" stop-opacity="0"/></linearGradient>
+<radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#f3d39a" stop-opacity=".9"/><stop offset=".5" stop-color="#e2b068" stop-opacity=".25"/><stop offset="1" stop-color="#e2b068" stop-opacity="0"/></radialGradient>
+<g id="col"><rect x="-15" y="0" width="30" height="168" fill="url(#st)"/><path d="M-8 6v156M0 6v156M8 6v156" stroke="#c9b9a3" stroke-width="1.1"/><rect x="-20" y="-10" width="40" height="11" rx="1" fill="#f3ebe0"/><rect x="-22" y="-14" width="44" height="5" fill="#e4d8c8"/><rect x="-20" y="167" width="40" height="9" fill="#d7c8b4"/><rect x="-23" y="175" width="46" height="6" fill="#c8b8a2"/></g>
+</defs>
+<circle cx="420" cy="96" r="150" fill="url(#sun)"/>
+<circle cx="420" cy="96" r="38" fill="#f1d29b" opacity=".55"/>
+<g transform="translate(280 0)">
+<path d="M-200 150 L0 64 L200 150Z" fill="url(#ped)"/>
+<path d="M-174 143 L0 80 L174 143Z" fill="#e7dccd"/>
+<path d="M-174 143 L0 80 L0 143Z" fill="#000" opacity=".05"/>
+<circle cx="0" cy="118" r="17" fill="none" stroke="#b18a51" stroke-width="2.6"/>
+<path d="M0 104v28M-10 111h20M-10 111l-5 10h10zM10 111l-5 10h10z" stroke="#b18a51" stroke-width="1.8" fill="none" stroke-linejoin="round"/>
+<rect x="-208" y="150" width="416" height="18" fill="#f5eee4"/><rect x="-208" y="167" width="416" height="7" fill="#cbbca8"/>
+<rect x="-196" y="174" width="392" height="200" fill="#3a0f1b" opacity=".35"/>
+<use href="#col" x="-165" y="190"/><use href="#col" x="-99" y="190"/><use href="#col" x="-33" y="190"/><use href="#col" x="33" y="190"/><use href="#col" x="99" y="190"/><use href="#col" x="165" y="190"/>
+<rect x="-214" y="372" width="428" height="14" fill="#f3ebe0"/><rect x="-232" y="386" width="464" height="14" fill="#e3d7c6"/><rect x="-252" y="400" width="504" height="14" fill="#d2c3ae"/><rect x="-274" y="414" width="548" height="56" fill="#bfae96"/>
+<rect x="-274" y="414" width="548" height="56" fill="url(#shadow)"/>
+</g>
+</svg>
+</div>
+</div></section>
+
+<section class="band"><div class="quote">
+<svg viewBox="0 0 48 48" fill="currentColor"><path d="M20 12c-7 3-11 9-11 17 0 5 3 8 7 8s6-3 6-6-2-6-6-6c0-4 2-7 6-9zm18 0c-7 3-11 9-11 17 0 5 3 8 7 8s6-3 6-6-2-6-6-6c0-4 2-7 6-9z"/></svg>
+<p>Cada caso tem uma história. Nosso trabalho começa por entender a sua, antes de propor qualquer caminho.</p>
+<span class="bn-full">Duarte &amp; Ribeiro Advocacia</span>
+</div></section>
+
+<section class="band alt" id="areas"><div class="wrap">
+<div class="sec-h"><p class="eyebrow">Áreas de atuação</p><h2>Orientação jurídica para cada momento</h2><p>Acompanhamento completo, do primeiro atendimento à solução do caso.</p></div>
+<div class="areas" id="areaList"></div>
+</div></section>
+
+<section class="band" id="sobre"><div class="wrap about">
+<div class="doc" aria-hidden="true">
+<svg viewBox="0 0 420 300">
+<rect x="0" y="0" width="420" height="300" rx="10" fill="none"/>
+<circle cx="210" cy="44" r="26" fill="none" stroke="#c39a5c" stroke-width="1.6"/><circle cx="210" cy="44" r="21" fill="none" stroke="#c39a5c" stroke-width="1"/>
+<path d="M210 30v26M201 36h18M201 36l-4 8h8zM219 36l-4 8h8z" stroke="#c39a5c" stroke-width="1.4" fill="none"/>
+<rect x="90" y="92" width="240" height="10" rx="5" fill="#4a1222" opacity=".85"/>
+<rect x="130" y="112" width="160" height="7" rx="3.5" fill="#c39a5c" opacity=".7"/>
+<g fill="#8b807a" opacity=".35"><rect x="40" y="148" width="340" height="6" rx="3"/><rect x="40" y="164" width="320" height="6" rx="3"/><rect x="40" y="180" width="335" height="6" rx="3"/><rect x="40" y="196" width="290" height="6" rx="3"/><rect x="40" y="212" width="310" height="6" rx="3"/></g>
+<path d="M250 262c14-16 22-2 32-12s16-4 26-10 14 4 24-2" stroke="#4a1222" stroke-width="2" fill="none" stroke-linecap="round"/>
+<rect x="240" y="270" width="140" height="1.5" fill="#8b807a" opacity=".5"/>
+<circle cx="80" cy="256" r="24" fill="#4a1222"/><circle cx="80" cy="256" r="18" fill="none" stroke="#c39a5c" stroke-width="1.2"/><path d="M72 256l6 6 11-12" stroke="#c39a5c" stroke-width="2" fill="none" stroke-linecap="round"/>
+</svg>
+</div>
+<div>
+<p class="eyebrow">O escritório</p>
+<h2 style="font-size:clamp(36px,4.2vw,52px)">Seriedade técnica com atendimento humano</h2>
+<p style="color:var(--mute);font-size:18px;margin:16px 0 0">Acreditamos que a advocacia começa na escuta. Cada cliente recebe atenção individual, explicações em linguagem simples e acompanhamento próximo durante todo o processo.</p>
+<ul class="vals">
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg><div><b>Ética e sigilo</b><span>Suas informações tratadas com total confidencialidade.</span></div></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.9A8 8 0 1 1 21 12Z"/></svg><div><b>Comunicação clara</b><span>Sem juridiquês: você entende cada etapa do seu caso.</span></div></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><b>Atenção aos prazos</b><span>Acompanhamento constante para nada ficar para trás.</span></div></li>
+</ul>
+</div>
+</div></section>
+
+<section class="band alt" id="atendimento"><div class="wrap">
+<div class="sec-h" style="margin-inline:auto;text-align:center"><p class="eyebrow">Como atendemos</p><h2>Simples desde o primeiro contato</h2></div>
+<ol class="steps">
+<li><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.9A8 8 0 1 1 21 12Z"/></svg></span><div><h3>Conte o seu caso</h3><p>Envie uma mensagem pelo WhatsApp e combinamos um horário, presencial ou online.</p></div></li>
+<li><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></span><div><h3>Análise e orientação</h3><p>Avaliamos documentos e prazos e explicamos os caminhos possíveis, os riscos e os custos.</p></div></li>
+<li><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4Z"/></svg></span><div><h3>Acompanhamento</h3><p>Você recebe atualizações e sabe sempre em que fase está o seu processo.</p></div></li>
+</ol>
+</div></section>
+
+<section class="band" id="duvidas"><div class="wrap faqw">
+<div class="sec-h"><p class="eyebrow">Dúvidas frequentes</p><h2>Antes de agendar</h2><p>Se a sua dúvida não estiver aqui, é só chamar no WhatsApp.</p></div>
+<div class="faq">
+<details open><summary>Como faço para agendar um atendimento?</summary><p>Envie uma mensagem pelo WhatsApp com um resumo do seu caso. Respondemos para combinar o melhor dia e horário.</p></details>
+<details><summary>O atendimento pode ser online?</summary><p>Sim. Atendemos por videochamada e os documentos podem ser enviados digitalmente, com a mesma segurança do atendimento presencial.</p></details>
+<details><summary>Quais documentos devo levar?</summary><p>Documento pessoal com foto e tudo o que tiver relação com o caso, como contratos, notificações, comprovantes e conversas.</p></details>
+<details><summary>Como funcionam os honorários?</summary><p>Os valores são explicados com transparência antes de qualquer contratação, de acordo com o tipo de caso e seguindo a tabela da OAB.</p></details>
+</div>
+</div></section>
+
+<section class="band contact" id="contato">
+<svg class="deco" viewBox="0 0 40 40" fill="none" stroke="#fff" stroke-width="1"><circle cx="20" cy="20" r="18.5"/><path d="M20 10v19M13 14h14M14 14l-3.5 7h7zM26 14l-3.5 7h7zM15 29h10"/></svg>
+<div class="wrap">
+<div><h2>Vamos conversar sobre o seu caso?</h2><p>Envie uma mensagem e receba orientação sobre os próximos passos.</p>
+<a class="btn gold wa" href="#contato"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#wa"/></svg>Chamar no WhatsApp</a></div>
+<div class="card2">
+<div><svg viewBox="0 0 24 24" fill="currentColor"><use href="#wa"/></svg><p style="margin:0"><span>WhatsApp</span><b id="tel">(62) 90000-0000</b></p></div>
+<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><p style="margin:0"><span>Endereço</span><b id="end">Goiânia, Goiás</b></p></div>
+<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><p style="margin:0"><span>Horário</span><b>Segunda a sexta, das 8h às 18h</b></p></div>
+</div>
+</div></section>
+</main>
+
+<footer>
+<div class="fgrid">
+<div class="fbrand"><b class="bn-full">Duarte &amp; Ribeiro Advocacia</b><span id="fcity">Advocacia e consultoria jurídica em Goiânia e região.</span></div>
+<div><h4>Navegação</h4><ul><li><a href="#areas">Áreas de atuação</a></li><li><a href="#sobre">O escritório</a></li><li><a href="#atendimento">Como atendemos</a></li><li><a href="#duvidas">Dúvidas</a></li></ul></div>
+<div><h4>Contato</h4><ul><li><a class="wa" href="#contato" id="ftel">WhatsApp</a></li><li id="fend">Goiânia, Goiás</li><li id="foab" hidden></li></ul></div>
+</div>
+<div class="fbot"><span id="copy">© Duarte &amp; Ribeiro Advocacia</span><span>Site modelo desenvolvido por Leonardo Pereira Moraes</span></div>
+</footer>
+<a class="float wa" href="#contato" aria-label="Falar pelo WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#wa"/></svg></a>
+
+<div id="ed" role="dialog" aria-label="Personalizar site">
+<h3>Personalizar</h3><p>Preencha e copie o link para enviar ao escritório.</p>
+<label for="fn">Nome do escritório</label><input id="fn" placeholder="Ex.: Larissa Pedriel Advocacia">
+<label for="fc">Cidade</label><input id="fc" placeholder="Ex.: Jataí">
+<label for="fa">Áreas (separe por vírgula)</label><input id="fa" placeholder="Ex.: Previdenciário, Trabalhista">
+<label for="fw">WhatsApp (só números, com DDD)</label><input id="fw" inputmode="numeric" placeholder="Ex.: 64999999999">
+<label for="fe">Endereço (opcional)</label><input id="fe">
+<label for="fo">OAB (opcional)</label><input id="fo" placeholder="Ex.: OAB/GO 00.000">
+<div class="row"><button class="btn dark" id="cp" type="button">Copiar link</button><button class="btn" style="border:1px solid var(--line);background:transparent;color:var(--ink)" id="cl" type="button">Fechar</button></div>
+<div id="out"></div>
+</div>
+
+<script>{
+const AREAS={
+'trabalhista':['Direito Trabalhista','Rescisões, verbas não pagas, horas extras, acidentes de trabalho e acordos com segurança.','M4 8h16v11H4zM9 8V5h6v3M4 13h16'],
+'previdenciario':['Direito Previdenciário','Aposentadorias, auxílios, BPC/LOAS e revisões de benefícios junto ao INSS.','M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7zM9 12l2 2 4-4'],
+'familia':['Família e Sucessões','Divórcio, pensão alimentícia, guarda, inventário e planejamento sucessório.','M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z'],
+'civel':['Direito Civil','Contratos, cobranças, indenizações e defesa dos seus interesses em disputas civis.','M6 3h9l4 4v14H6zM14 3v5h5M9 13h6M9 17h6'],
+'consumidor':['Direito do Consumidor','Cobranças indevidas, produtos com defeito, negativação injusta e problemas com empresas.','M3 5h2l2.4 11h11L21 8H7M9 20h.01M18 20h.01'],
+'criminal':['Direito Criminal','Defesa técnica em inquéritos e processos, com acompanhamento em todas as fases.','M12 3v18M5 7h14M7 7l-3 7h6zM17 7l-3 7h6zM8 21h8'],
+'empresarial':['Direito Empresarial','Abertura de empresas, contratos, sociedades e assessoria jurídica para o seu negócio.','M3 21h18M5 21V8l7-4 7 4v13M9 12h6M9 16h6'],
+'tributario':['Direito Tributário','Planejamento tributário, defesas em autuações e recuperação de tributos pagos a mais.','M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2zM9 8h6M9 12h6'],
+'imobiliario':['Direito Imobiliário','Compra e venda, contratos de aluguel, usucapião e regularização de imóveis.','M3 11l9-7 9 7v10H3zM9 21v-6h6v6'],
+'agrario':['Direito Agrário','Contratos rurais, arrendamentos, posse e regularização de propriedades rurais.','M4 20h16M7 20c0-6 5-10 10-11-1 5-4 9-10 11zM7 20c0-4-2-7-4-8'],
+'bancario':['Direito Bancário','Revisão de contratos, juros abusivos, empréstimos consignados e renegociação de dívidas.','M3 10l9-6 9 6M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18']};
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/direito( do| de| da)?/,'').trim();
+const find=a=>{const k=norm(a);if(!k)return null;for(const key in AREAS)if(k.includes(key)||key.startsWith(k.split(' ')[0]))return AREAS[key];
+ if(k.includes('inss'))return AREAS.previdenciario;if(k.includes('divorc')||k.includes('sucess'))return AREAS.familia;if(k.includes('penal'))return AREAS.criminal;if(k.includes('civil'))return AREAS.civel;
+ return[a.trim(),'Orientação e acompanhamento jurídico completo nesta área, do primeiro atendimento à solução do caso.','M6 3h9l4 4v14H6zM14 3v5h5M9 13h6M9 17h6']};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let q={};try{q=Object.fromEntries(new URLSearchParams(location.search))}catch(e){}
+const st={n:q.n||'Duarte & Ribeiro Advocacia',c:q.c||'Goiânia',a:q.a||'Trabalhista, Família, Cível, Consumidor, Previdenciário, Empresarial',w:(q.w||'').replace(/\D/g,''),e:q.e||'',o:q.o||''};
+const $=id=>document.getElementById(id);
+const fmt=w=>{const d=w.replace(/^55/,'');return d.length>=10?`(${d.slice(0,2)}) ${d.slice(2,-4)}-${d.slice(-4)}`:'(00) 00000-0000'};
+const short=n=>n.replace(/\s*[-|–].*$/,'').replace(/\s+(advocacia|advogados?( associados)?|advogada)$/i,'')||n;
+function render(){
+ const s=short(st.n);
+ document.querySelectorAll('.bn').forEach(e=>e.textContent=s);
+ document.querySelectorAll('.bn-full').forEach(e=>e.textContent=st.n);
+ $('copy').textContent='© '+new Date().getFullYear()+' '+st.n;document.title=st.n;
+ $('kick').textContent='Advocacia em '+st.c+' e região';
+ $('fcity').textContent='Advocacia e consultoria jurídica em '+st.c+' e região.';
+ const list=[];const seen=new Set();
+ for(const a of st.a.split(/[,;]/)){const r=find(a);if(r&&!seen.has(r[0])){seen.add(r[0]);list.push(r)}}
+ $('areaList').innerHTML=list.map(([t,d,p])=>`<article class="area"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="${p}"/></svg></span><h3>${esc(t)}</h3><p>${esc(d)}</p></article>`).join('');
+ const tel=fmt(st.w);$('tel').textContent=tel;$('ftel').textContent=st.w?'WhatsApp '+tel:'WhatsApp';
+ const end=st.e?st.e:st.c+', Goiás';$('end').textContent=end;$('fend').textContent=end;
+ $('oabf').hidden=!st.o;$('oabt').textContent=st.o;$('foab').hidden=!st.o;$('foab').textContent=st.o;
+ const num=st.w?(st.w.startsWith('55')?st.w:'55'+st.w):'';
+ const href=num?`https://wa.me/${num}?text=${encodeURIComponent('Olá! Vim pelo site e gostaria de agendar um atendimento.')}`:'#contato';
+ document.querySelectorAll('.wa').forEach(a=>{a.href=href;if(num){a.target='_blank';a.rel='noopener'}else{a.removeAttribute('target')}});
+}
+render();
+const hdr=$('top');const onScroll=()=>hdr.classList.toggle('solid',scrollY>40);onScroll();addEventListener('scroll',onScroll,{passive:true});
+const fields={fn:'n',fc:'c',fa:'a',fw:'w',fe:'e',fo:'o'};
+for(const id in fields){$(id).value=st[fields[id]];$(id).addEventListener('input',e=>{st[fields[id]]=id==='fw'?e.target.value.replace(/\D/g,''):e.target.value;render()})}
+const link=()=>{const p=new URLSearchParams();for(const k of['n','c','a','w','e','o'])if(st[k])p.set(k,st[k]);return location.origin+location.pathname+'?'+p.toString()};
+$('cp').addEventListener('click',async()=>{const l=link();$('out').textContent=l;try{await navigator.clipboard.writeText(l);$('out').textContent='Link copiado: '+l}catch(e){}});
+$('cl').addEventListener('click',()=>{$('ed').classList.remove('on');history.replaceState(null,'',location.pathname+location.search)});
+const chk=()=>$('ed').classList.toggle('on',location.hash==='#editar');chk();addEventListener('hashchange',chk);
+}</script>
+</body>
+</html>
