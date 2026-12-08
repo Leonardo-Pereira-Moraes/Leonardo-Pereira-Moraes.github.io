@@ -119,45 +119,101 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 .wa.on{opacity:1;pointer-events:auto}
 .wa svg{width:20px;height:20px}
 @media (prefers-reduced-motion:reduce){.bar{animation:none}html{scroll-behavior:auto}.mod{transition:none}}
+
+.week h3{font-size:26px;margin-bottom:4px}
+.bars{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;align-items:end;height:250px}
+.day{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:8px;min-width:0}
+.day:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.day .bar{width:100%;border-radius:3px 3px 0 0;transform-origin:bottom;transition:height .35s cubic-bezier(.2,.8,.2,1),background .2s;animation:grow .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*90ms + 150ms)}
+.day[data-s="t"] .bar{height:88%;background:var(--acc)}
+.day[data-s="l"] .bar{height:46%;background:#8a8a82}
+.day[data-s="d"] .bar{height:16%;background:transparent;border:2px dashed #55554f;border-bottom:0}
+.day:hover .bar{filter:brightness(1.12)}
+.day b{font:700 17px var(--fd);letter-spacing:.04em;color:#e8e8e0}
+.day span{font-size:12px;color:#a8a8a0;margin-top:-6px;white-space:nowrap}
+.sum{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:20px;padding-top:18px;border-top:1px solid #333}
+.sum p{font:700 24px var(--fd);text-transform:uppercase;letter-spacing:.02em}
+.sum p small{display:block;font:400 14px var(--fb);text-transform:none;color:#b8b8b0;letter-spacing:0}
+.sum .btn{min-height:48px;font-size:18px}
+.sum .btn[aria-disabled="true"]{opacity:.4;pointer-events:none}
+.tip{font-size:13px;color:#a0a098;margin-top:12px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.tab{font:700 20px var(--fd);text-transform:uppercase;letter-spacing:.03em;color:var(--ink);background:transparent;border:2px solid var(--ink);padding:9px 18px;cursor:pointer;min-height:46px;border-radius:4px}
+.tab[aria-selected="true"]{background:var(--ink);color:#fff}
+.tabs .tab:focus-visible{outline:3px solid var(--acc)}
+.sess{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;background:#f6f6f2;border:2px solid var(--ink);border-radius:6px;padding:34px;box-shadow:8px 8px 0 var(--ink)}
+.sess h3{font-size:42px;margin-bottom:10px}
+.sess .d{color:var(--mute);max-width:44ch;margin-bottom:22px}
+.seg{display:flex;height:46px;border:2px solid var(--ink);border-radius:4px;overflow:hidden;margin-bottom:14px}
+.seg i{display:block;height:100%;transition:flex-grow .4s ease}
+.seg i:nth-child(1){background:#8a8a82}.seg i:nth-child(2){background:var(--acc)}.seg i:nth-child(3){background:var(--ink)}.seg i:nth-child(4){background:#b9b9b1}.seg i:nth-child(5){background:#d8d8d0}
+.blk{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.blk li{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--line);font-size:17px}
+.blk li:last-child{border-bottom:0}
+.blk li span:first-child{display:flex;align-items:center;gap:10px}
+.blk li i{width:12px;height:12px;border-radius:2px;flex:none}
+.blk li b{font:700 20px var(--fd)}
+.sess .side{display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+.sess .tot{font:800 76px var(--fd);line-height:.9}
+.sess .tot small{display:block;font:600 17px var(--fb);color:var(--mute);margin-top:6px;max-width:30ch}
+.sess .note{font-size:14px;color:var(--mute)}
+@media (max-width:860px){.sess{grid-template-columns:minmax(0,1fr);gap:26px;padding:22px 16px;box-shadow:6px 6px 0 var(--ink)}.sess h3{font-size:36px}.sess .tot{font-size:60px}}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.plan{background:var(--dark);color:#fff;border-radius:6px;padding:28px;display:flex;flex-direction:column;gap:14px}
+.plan.rec{background:var(--acc)}
+.plan h3{font-size:46px}
+.plan .pr{font:800 40px var(--fd)}
+.plan .pr small{font:500 15px var(--fb)}
+.plan ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;flex:1;font-size:16px;color:#d8d8d0}
+.plan.rec ul{color:#fff}
+.plan li::before{content:"";display:inline-block;width:8px;height:8px;background:currentColor;margin-right:10px;vertical-align:1px}
+.plan .btn{background:#fff;color:var(--ink);min-height:50px}
+.plan .btn:hover{background:var(--ink);color:#fff}
+.plan.rec .btn:hover{background:var(--ink)}
+.tag{font:700 15px var(--fd);text-transform:uppercase;letter-spacing:.08em;color:#ffd9cc}
+@media (max-width:900px){.plans{grid-template-columns:minmax(0,1fr)}}
+.wk{font:700 18px var(--fd);text-transform:uppercase;letter-spacing:.03em;color:var(--acc-d);text-decoration:none;display:inline-block;margin-top:6px}
+@media (max-width:520px){.day span{display:none}.day b{font-size:15px}.bars{gap:5px;height:200px}.sess .tot{font-size:52px}}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
   <a class="logo" href="#topo">Estúdio Casa Lepri</a>
-  <nav><a href="#treinos">Treinos</a><a href="#como">Como começa</a><a href="#duvidas">Dúvidas</a><a href="#contato">Contato</a><a class="btn fill" href="#agendar">Quero começar</a></nav>
+  <nav><a href="#treinos">Treinos</a><a href="#planos">Planos</a><a href="#como">Como começa</a><a href="#duvidas">Dúvidas</a><a href="#contato">Contato</a><a class="btn fill" href="#semana">Quero começar</a></nav>
 </div></header>
 <main id="topo">
 <section class="wrap hero">
   <div>
     <h1>Treino que cabe na sua <em>semana.</em></h1>
     <p class="lead">Acompanhamento individual, com plano feito para o seu objetivo e para os dias em que você consegue treinar.</p>
-    <div class="cta"><a class="btn fill" href="#agendar">Montar minha semana</a><a class="btn line" href="#treinos">Ver treinos</a></div>
+    <div class="cta"><a class="btn fill" href="#semana">Montar minha semana</a><a class="btn line" href="#treinos">Ver um treino</a></div>
   </div>
-  <div class="week" aria-label="Exemplo de semana de treino">
-    <h3>Sua semana de treino</h3>
-    <p class="sub">Exemplo de plano para 4 dias</p>
-    <div class="bars">
-      <div class="col"><div class="bar t" style="--i:0;height:82%"></div><b>SEG</b><span>Treino A</span></div>
-      <div class="col"><div class="bar l" style="--i:1;height:38%"></div><b>TER</b><span>Leve</span></div>
-      <div class="col"><div class="bar t" style="--i:2;height:92%"></div><b>QUA</b><span>Treino B</span></div>
-      <div class="col"><div class="bar r" style="--i:3;height:20%"></div><b>QUI</b><span>Descanso</span></div>
-      <div class="col"><div class="bar t" style="--i:4;height:74%"></div><b>SEX</b><span>Treino C</span></div>
-      <div class="col"><div class="bar t" style="--i:5;height:100%"></div><b>SÁB</b><span>Treino D</span></div>
-      <div class="col"><div class="bar r" style="--i:6;height:20%"></div><b>DOM</b><span>Descanso</span></div>
+  <div class="week" id="semana" aria-label="Monte sua semana de treino">
+    <h3>Monte a sua semana</h3>
+    <p class="sub">Toque em cada dia para escolher: treino, leve ou descanso.</p>
+    <div class="bars" id="bars"></div>
+    <div class="sum">
+      <p id="sumt">0 treinos<small id="sumd">Escolha ao menos um dia</small></p>
+      <a class="btn fill" id="gohero" href="#" target="_blank" rel="noopener" aria-disabled="true">Enviar minha semana</a>
     </div>
-    <div class="leg"><span><i style="background:var(--acc)"></i>Treino</span><span><i style="background:#7d7d76"></i>Leve</span><span><i style="border:2px dashed #55554f"></i>Descanso</span></div>
+    <p class="tip">Sem compromisso. A mensagem abre pronta no WhatsApp.</p>
   </div>
 </section>
 
 <section class="wrap sec" id="treinos" style="padding-top:20px">
-  <div class="head"><h2>Qual é o seu objetivo?</h2><p>Toque em um objetivo para começar a montar a sua semana. Conteúdo de exemplo.</p></div>
-  <div class="mods">
-    <button class="mod pick" type="button" data-s="Emagrecimento"><h3>Emagrecimento</h3><p>Treino e rotina para perder gordura de forma sustentável, sem dieta radical.</p><span class="go">Escolher</span></button>
-    <button class="mod pick" type="button" data-s="Ganho de massa"><h3>Ganho de massa</h3><p>Progressão de cargas e acompanhamento da técnica para evoluir com segurança.</p><span class="go">Escolher</span></button>
-    <button class="mod pick" type="button" data-s="Condicionamento"><h3>Condicionamento</h3><p>Mais fôlego e disposição para o dia a dia, com treino funcional e variado.</p><span class="go">Escolher</span></button>
-    <button class="mod pick" type="button" data-s="Voltar a treinar"><h3>Voltar a treinar</h3><p>Retorno gradual para quem está parado há tempo ou nunca treinou.</p><span class="go">Escolher</span></button>
-    <button class="mod pick" type="button" data-s="Treino em dupla"><h3>Treino em dupla</h3><p>Treine com um amigo ou familiar, com plano para os dois no mesmo horário.</p><span class="go">Escolher</span></button>
-    <button class="mod pick" type="button" data-s="Mobilidade e postura"><h3>Mobilidade e postura</h3><p>Exercícios para soltar o corpo e melhorar a postura de quem passa o dia sentado.</p><span class="go">Escolher</span></button>
+  <div class="head"><h2>Veja um treino de exemplo</h2><p>Escolha um objetivo e veja como é uma sessão. Conteúdo de exemplo.</p></div>
+  <div class="tabs" role="tablist" aria-label="Objetivos" id="tabs"></div>
+  <div class="sess" id="sess" role="tabpanel">
+    <div>
+      <h3 id="sname"></h3>
+      <p class="d" id="sdesc"></p>
+      <div class="seg" id="seg" aria-hidden="true"></div>
+      <ul class="blk" id="blk"></ul>
+    </div>
+    <div class="side">
+      <div class="tot"><span id="stot"></span><small>de sessão, do aquecimento ao alongamento</small></div>
+      <div><a class="btn fill" id="sbtn" href="#agendar">Quero esse objetivo</a><p class="note" style="margin-top:12px">Exemplo de sessão. O treino real é montado para você.</p></div>
+    </div>
   </div>
 </section>
 
@@ -171,6 +227,15 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
   </ol>
 </section></div>
 
+<section class="wrap sec" id="planos">
+  <div class="head"><h2>Quantas vezes por semana?</h2><p>Escolha um pacote e a sua semana é montada no topo da página. Valores de exemplo.</p></div>
+  <div class="plans">
+    <div class="plan"><h3>2x por semana</h3><p class="pr">R$ 240 <small>/ mês</small></p><ul><li>Treino individual acompanhado</li><li>Ideal para começar</li><li>Revisão do treino todo mês</li></ul><button class="btn pick" type="button" data-n="2">Escolher 2x</button></div>
+    <div class="plan rec"><span class="tag">Para a maioria dos objetivos</span><h3>3x por semana</h3><p class="pr">R$ 330 <small>/ mês</small></p><ul><li>Treino individual acompanhado</li><li>Ritmo bom para ver evolução</li><li>Revisão do treino todo mês</li></ul><button class="btn pick" type="button" data-n="3">Escolher 3x</button></div>
+    <div class="plan"><h3>5x por semana</h3><p class="pr">R$ 450 <small>/ mês</small></p><ul><li>Treino individual acompanhado</li><li>Para quem quer evoluir mais rápido</li><li>Revisão do treino todo mês</li></ul><button class="btn pick" type="button" data-n="5">Escolher 5x</button></div>
+  </div>
+</section>
+
 <section class="wrap sec" id="duvidas">
   <div class="head"><h2>Dúvidas</h2><p>Respostas de exemplo, que serão trocadas pelas reais.</p></div>
   <div class="faqs">
@@ -183,11 +248,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 
 <section class="wrap sec" id="agendar" style="padding-top:20px">
   <div class="book">
-    <div><h2>Monte a sua semana</h2><p class="sub">Escolha o objetivo, os dias e o período. A mensagem abre pronta no WhatsApp, é só enviar.</p></div>
+    <div><h2>Quase lá</h2><p class="sub">Confirme o objetivo, os dias e o período. A mensagem abre pronta no WhatsApp, é só enviar.</p></div>
     <form id="f" onsubmit="return false">
       <div><label for="obj">Objetivo</label>
         <select id="obj"><option>Emagrecimento</option><option>Ganho de massa</option><option>Condicionamento</option><option>Voltar a treinar</option><option>Treino em dupla</option><option>Mobilidade e postura</option></select></div>
-      <div><span class="lab" id="hd">Dias da semana</span><div class="chips" role="group" aria-labelledby="hd" id="dias"></div></div>
+      <div><span class="lab" id="hd">Dias da semana</span><div class="chips" role="group" aria-labelledby="hd" id="dias"></div><a class="wk" href="#semana">Editar a semana no topo</a></div>
       <div><span class="lab" id="hp">Período</span><div class="chips" role="group" aria-labelledby="hp" id="per"></div></div>
       <div><label for="nome">Seu nome</label><input id="nome" autocomplete="name" placeholder="Como podemos te chamar?"></div>
       <a class="btn fill send" id="go" href="#" target="_blank" rel="noopener" aria-disabled="true">Enviar pelo WhatsApp</a>
@@ -214,45 +279,103 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
   var wa=document.getElementById('wa');
   function vis(){wa.classList.toggle('on',window.scrollY>560)}
   window.addEventListener('scroll',vis,{passive:true});vis();
-  var diasL=['Seg','Ter','Qua','Qui','Sex','Sáb'],perL=['Manhã','Tarde','Noite'];
-  var dias=document.getElementById('dias'),per=document.getElementById('per');
-  var selD=[],selP=null;
-  diasL.forEach(function(d){
-    var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=d;b.setAttribute('aria-pressed','false');
-    b.addEventListener('click',function(){
-      var on=b.getAttribute('aria-pressed')==='true';b.setAttribute('aria-pressed',on?'false':'true');
-      selD=diasL.filter(function(x,i){return dias.children[i].getAttribute('aria-pressed')==='true'});up();
-    });
-    dias.appendChild(b);
+  var DL=['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'];
+  var NOMES=['Segunda','Terça','Quarta','Quinta','Sexta','Sábado','Domingo'];
+  var st=['t','d','t','d','t','t','d'];
+  var bars=document.getElementById('bars'),dias=document.getElementById('dias');
+  var obj=document.getElementById('obj'),nome=document.getElementById('nome'),go=document.getElementById('go'),hint=document.getElementById('hint'),gh=document.getElementById('gohero');
+  var selP=null,per=document.getElementById('per');
+  var LET='ABCDEF';
+  DL.forEach(function(d,i){
+    var b=document.createElement('button');b.type='button';b.className='day';b.style.setProperty('--i',i);
+    b.innerHTML='<div class="bar"></div><b>'+d.toUpperCase()+'</b><span></span>';
+    b.addEventListener('click',function(){st[i]=st[i]==='d'?'t':(st[i]==='t'?'l':'d');draw()});
+    bars.appendChild(b);
+    if(i<6){
+      var c=document.createElement('button');c.type='button';c.className='chip';c.textContent=d;
+      c.addEventListener('click',function(){st[i]=st[i]==='d'?'t':'d';draw()});
+      dias.appendChild(c);
+    }
   });
-  perL.forEach(function(p){
+  ['Manhã','Tarde','Noite'].forEach(function(p){
     var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=p;b.setAttribute('aria-pressed','false');
-    b.addEventListener('click',function(){
-      selP=p;Array.prototype.forEach.call(per.children,function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});up();
-    });
+    b.addEventListener('click',function(){selP=p;Array.prototype.forEach.call(per.children,function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});up()});
     per.appendChild(b);
   });
-  var obj=document.getElementById('obj'),nome=document.getElementById('nome'),go=document.getElementById('go'),hint=document.getElementById('hint');
-  function up(){
-    var ok=selD.length&&selP&&nome.value.trim().length>1;
-    if(ok){
-      var t='Olá! Sou '+nome.value.trim()+'. Quero começar a treinar com foco em '+obj.value+'. Dias: '+selD.join(', ')+'. Período: '+selP.toLowerCase()+'. Pode me passar os horários e os valores?';
-      go.href='https://wa.me/'+NUM+'?text='+encodeURIComponent(t);
-      go.setAttribute('aria-disabled','false');
-      hint.textContent='Tudo certo. A mensagem abre no WhatsApp para você enviar.';
-    }else{
-      go.href='#';go.setAttribute('aria-disabled','true');
-      hint.textContent='Escolha ao menos um dia, o período e informe o seu nome.';
-    }
+  function lista(k){return DL.filter(function(d,i){return st[i]===k})}
+  function draw(){
+    var n=0;
+    Array.prototype.forEach.call(bars.children,function(b,i){
+      b.setAttribute('data-s',st[i]);
+      var lab=st[i]==='t'?('Treino '+LET[Math.min(n,5)]):(st[i]==='l'?'Leve':'Descanso');
+      if(st[i]==='t')n++;
+      b.querySelector('span').textContent=lab;
+      b.setAttribute('aria-label',NOMES[i]+': '+lab+'. Toque para alterar.');
+    });
+    Array.prototype.forEach.call(dias.children,function(c,i){c.setAttribute('aria-pressed',st[i]!=='d'?'true':'false')});
+    var t=lista('t').length,l=lista('l').length;
+    document.getElementById('sumt').firstChild.nodeValue=t+(t===1?' treino':' treinos');
+    document.getElementById('sumd').textContent=t?('por semana'+(l?', mais '+l+(l===1?' dia leve':' dias leves'):'')):'Escolha ao menos um dia';
+    up();
   }
-  obj.addEventListener('change',up);nome.addEventListener('input',up);
-  go.addEventListener('click',function(e){if(go.getAttribute('aria-disabled')==='true')e.preventDefault()});
+  function msgBase(){
+    var s='Quero treinar '+lista('t').length+'x por semana. Treino: '+lista('t').join(', ')+'.';
+    if(lista('l').length)s+=' Dia leve: '+lista('l').join(', ')+'.';
+    return s;
+  }
+  function up(){
+    var t=lista('t').length;
+    if(t){
+      gh.href='https://wa.me/'+NUM+'?text='+encodeURIComponent('Olá! '+msgBase()+' Pode me passar os horários e os valores?');
+      gh.setAttribute('aria-disabled','false');
+    }else{gh.href='#';gh.setAttribute('aria-disabled','true')}
+    var ok=t&&selP&&nome.value.trim().length>1;
+    if(ok){
+      go.href='https://wa.me/'+NUM+'?text='+encodeURIComponent('Olá! Sou '+nome.value.trim()+'. Objetivo: '+obj.value+'. '+msgBase()+' Período: '+selP.toLowerCase()+'. Pode me passar os horários e os valores?');
+      go.setAttribute('aria-disabled','false');hint.textContent='Tudo certo. A mensagem abre no WhatsApp para você enviar.';
+    }else{go.href='#';go.setAttribute('aria-disabled','true');hint.textContent='Monte a semana, escolha o período e informe o seu nome.'}
+  }
+  [gh,go].forEach(function(a){a.addEventListener('click',function(e){if(a.getAttribute('aria-disabled')==='true')e.preventDefault()})});
+  obj.addEventListener('change',function(){sel(obj.selectedIndex,false);up()});nome.addEventListener('input',up);
+  /* treinos de exemplo */
+  var OBJ=[
+   ['Emagrecimento','Mistura força e cardio para gastar energia e manter o ritmo ao longo da semana.',[['Aquecimento',8],['Circuito de força',25],['Cardio intervalado',15],['Mobilidade',4],['Alongamento',3]]],
+   ['Ganho de massa','Progressão de cargas e acompanhamento da técnica para evoluir com segurança.',[['Aquecimento',8],['Exercício principal',20],['Complementares',22],['Core',6],['Alongamento',4]]],
+   ['Condicionamento','Mais fôlego e disposição para o dia a dia, com treino funcional e variado.',[['Aquecimento',8],['Funcional em circuito',25],['Intervalado',15],['Mobilidade',4],['Alongamento',3]]],
+   ['Voltar a treinar','Retorno gradual para quem está parado há tempo ou nunca treinou.',[['Aquecimento leve',10],['Movimentos básicos',20],['Cardio leve',10],['Equilíbrio',5],['Alongamento',5]]],
+   ['Treino em dupla','Treine com um amigo ou familiar, com plano para os dois no mesmo horário.',[['Aquecimento',8],['Circuito em dupla',25],['Desafio final',10],['Core',4],['Alongamento',3]]],
+   ['Mobilidade e postura','Exercícios para soltar o corpo e melhorar a postura de quem passa o dia sentado.',[['Respiração e soltura',10],['Mobilidade de coluna e quadril',20],['Fortalecimento de postura',15],['Equilíbrio',3],['Alongamento',2]]]
+  ];
+  var COR=['#8a8a82','#ff4f1f','#121212','#b9b9b1','#d8d8d0'];
+  var tabs=document.getElementById('tabs');
+  OBJ.forEach(function(o,i){
+    var b=document.createElement('button');b.type='button';b.className='tab';b.setAttribute('role','tab');b.textContent=o[0];
+    b.addEventListener('click',function(){sel(i,true)});tabs.appendChild(b);
+  });
+  function sel(i,syncObj){
+    var o=OBJ[i],tot=0;
+    Array.prototype.forEach.call(tabs.children,function(b,k){b.setAttribute('aria-selected',k===i?'true':'false')});
+    document.getElementById('sname').textContent=o[0];document.getElementById('sdesc').textContent=o[1];
+    var seg=document.getElementById('seg'),blk=document.getElementById('blk');seg.innerHTML='';blk.innerHTML='';
+    o[2].forEach(function(x,k){
+      tot+=x[1];
+      var s=document.createElement('i');s.style.flexGrow=x[1];seg.appendChild(s);
+      var li=document.createElement('li');li.innerHTML='<span><i style="background:'+COR[k]+'"></i>'+x[0]+'</span><b>'+x[1]+' min</b>';blk.appendChild(li);
+    });
+    document.getElementById('stot').textContent=tot+' min';
+    if(syncObj)obj.selectedIndex=i;
+    up();
+  }
+  document.getElementById('sbtn').addEventListener('click',function(){var i=0;Array.prototype.forEach.call(tabs.children,function(b,k){if(b.getAttribute('aria-selected')==='true')i=k});obj.selectedIndex=i;up()});
+  /* pacotes */
+  var PRE={2:[1,3],3:[0,2,4],5:[0,1,2,3,4]};
   document.querySelectorAll('.pick').forEach(function(b){
     b.addEventListener('click',function(){
-      obj.value=b.getAttribute('data-s');up();
-      document.getElementById('agendar').scrollIntoView({behavior:'smooth'});
+      var n=+b.getAttribute('data-n');st=['d','d','d','d','d','d','d'];PRE[n].forEach(function(i){st[i]='t'});draw();
+      document.getElementById('semana').scrollIntoView({behavior:'smooth',block:'center'});
     });
   });
+  sel(0,true);draw();
 })();
 </script>
 </body>
