@@ -7,119 +7,127 @@
 <title>Prévia de site para Clínica Dra. Vanessa Melo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500;6..96,600&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* layout: coluna editorial, títulos grandes em serifa, filetes dourados finos */
-:root{color-scheme:dark;--bg:#0e0b0c;--surf:#171213;--ink:#f3ece4;--mute:#a89b92;--gold:#c8a46b;--gold-ink:#1a130a;--line:#2b2224;--fd:'Cormorant Garamond',Georgia,serif;--fb:'Jost',system-ui,sans-serif}
+/* Paleta: vinho-noite, rosa-pele, bronze rosado, marfim. Um elemento forte (arco de luz); o resto é quieto. */
+:root{color-scheme:dark;--bg:#1a0f14;--surf:#25151b;--ink:#f4eae5;--mute:#b9a1a6;--skin:#e3b3a0;--bronze:#c98a76;--wine:#6e3345;--line:#3a2429;--ink-on-skin:#2a1218;--fd:'Bodoni Moda','Didot',Georgia,serif;--fb:'Hanken Grotesk',system-ui,sans-serif}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--fb);line-height:1.6;font-size:16px}
-h1,h2,h3{font-family:var(--fd);font-weight:600;margin:0;line-height:1.05;text-wrap:balance}a{color:inherit}
-.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 28px;border-radius:2px;font:inherit;font-weight:500;letter-spacing:.08em;text-transform:uppercase;font-size:13px;text-decoration:none;cursor:pointer;border:1px solid var(--gold)}
-.btn.fill{background:var(--gold);color:var(--gold-ink)}
-.btn.line{background:transparent;color:var(--gold)}
-.btn:focus-visible,input:focus-visible,select:focus-visible,.slot:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+h1,h2,h3{font-family:var(--fd);font-weight:500;margin:0;text-wrap:balance}a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding-inline:24px}
+.btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;font:inherit;font-weight:600;font-size:15px;text-decoration:none;cursor:pointer;border-radius:999px;padding:14px 26px;border:1.5px solid var(--skin);min-height:48px}
+.btn.fill{background:var(--skin);color:var(--ink-on-skin)}
+.btn.ghost{background:transparent;color:var(--skin)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,.slot:focus-visible,.acc-h:focus-visible{outline:2px solid var(--skin);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
 <style>
-.demo{background:var(--gold);color:var(--gold-ink);font-size:13px;text-align:center;padding:8px 16px;font-weight:500}
-.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:22px;border-bottom:1px solid var(--line)}
-.logo{font-family:var(--fd);font-weight:600;font-size:24px;text-decoration:none;letter-spacing:.01em}
-.top nav{display:flex;align-items:center;gap:26px;font-size:13px;letter-spacing:.1em;text-transform:uppercase}
+.demo{background:var(--skin);color:var(--ink-on-skin);font-size:13.5px;text-align:center;padding:9px 16px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:22px}
+.logo{font-family:var(--fd);font-size:22px;text-decoration:none;font-weight:500}
+.top nav{display:flex;align-items:center;gap:26px;font-size:15px}
 .top nav a{text-decoration:none;color:var(--mute)}
-.top nav a.btn{color:var(--gold);padding:10px 18px}
-@media (max-width:700px){.top nav a.l{display:none}.logo{font-size:20px}}
+.top nav a:hover{color:var(--ink)}
+.top nav a.btn{color:var(--ink-on-skin);padding:10px 20px;min-height:42px}
+@media (max-width:700px){.top nav a.l{display:none}.logo{font-size:19px}}
 </style>
 <div class="demo">Prévia de demonstração criada para <b>Clínica Dra. Vanessa Melo</b>. Preços, endereço e textos são exemplos e serão trocados pelos reais.</div>
 <header class="wrap top">
   <a class="logo" href="#topo">Clínica Dra. Vanessa Melo</a>
   <nav aria-label="Principal">
     <a class="l" href="#servicos">Serviços</a>
-    <a class="l" href="#agendar">Agendar</a>
-    <a class="l" href="#local">Contato</a>
-    <a class="btn" href="#agendar">Agendar</a>
+    <a class="l" href="#contato">Contato</a>
+    <a class="btn fill" href="#agendar">Agendar</a>
   </nav>
 </header>
 
 <style>
-.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center;padding-block:72px 80px}
-.eyebrow{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin:0 0 20px}
-.hero h1{font-size:clamp(44px,7.4vw,84px);letter-spacing:-.01em}
-.hero h1 em{font-style:italic;color:var(--gold)}
-.hero p.lead{color:var(--mute);font-size:18px;max-width:44ch;margin:24px 0 32px}
+.hero{display:grid;grid-template-columns:1.25fr .75fr;gap:56px;align-items:end;padding-block:56px 96px}
+.hero h1{font-size:clamp(46px,8.2vw,100px);line-height:1.02;letter-spacing:-.025em}
+.hero .lead{color:var(--mute);font-size:19px;max-width:40ch;margin:28px 0 34px}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
-.orn{aspect-ratio:3/4;border:1px solid var(--line);position:relative;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 35%,#241b1a,var(--bg) 70%)}
-.orn::after{content:"";position:absolute;inset:12px;border:1px solid var(--gold);opacity:.35}
-.orn svg{width:62%;height:auto}
-@media (max-width:780px){.hero{grid-template-columns:1fr;padding-block:44px 52px}.orn{aspect-ratio:16/9;order:-1}.orn svg{width:30%}}
+.arch{position:relative;aspect-ratio:3/4.1;border-radius:999px 999px 6px 6px;overflow:hidden;
+  background:radial-gradient(ellipse 85% 60% at 50% 88%,#f0c3ad 0%,#c47d80 34%,#6e3345 62%,#3a1b27 100%);
+  border:1px solid rgba(227,179,160,.4);border-bottom:0;
+  animation:glow 1.6s ease-out both}
+.arch::after{content:"";position:absolute;inset:0;opacity:.22;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.arch p{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);margin:0;white-space:nowrap;font-size:14px;background:var(--bg);color:var(--ink);padding:8px 16px;border-radius:999px;z-index:1}
+@keyframes glow{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (max-width:780px){.hero{grid-template-columns:1fr;gap:36px;padding-block:28px 64px}.arch{order:-1;aspect-ratio:5/3;border-radius:999px 999px 6px 6px}}
 </style>
 <main id="topo">
 <section class="wrap hero">
   <div>
-    <p class="eyebrow">Estética e bem-estar</p>
-    <h1>Sua melhor pele, <em>com tempo</em> e cuidado.</h1>
-    <p class="lead">Atendimento individual, com hora marcada e protocolo pensado para você.</p>
+    <h1>Pele cuidada, sem pressa.</h1>
+    <p class="lead">Limpeza de pele, peelings e massagens, com hora marcada e um protocolo para cada pessoa.</p>
     <div class="cta">
       <a class="btn fill" href="#agendar">Agendar pelo WhatsApp</a>
-      <a class="btn line" href="#servicos">Ver serviços</a>
+      <a class="btn ghost" href="#servicos">Ver serviços</a>
     </div>
   </div>
-  <div class="orn" aria-hidden="true">
-    <svg viewBox="0 0 200 260" fill="none" stroke="#c8a46b" stroke-width="1.4" stroke-linecap="round">
-      <path d="M100 18c30 46 56 74 56 112a56 56 0 0 1-112 0c0-38 26-66 56-112z"/>
-      <path d="M100 58c18 28 34 46 34 72a34 34 0 0 1-68 0c0-26 16-44 34-72z" opacity=".6"/>
-      <path d="M100 98c8 12 16 20 16 32a16 16 0 0 1-32 0c0-12 8-20 16-32z" opacity=".35"/>
-      <path d="M100 206v36M84 226h32" opacity=".5"/>
-    </svg>
+  <div class="arch" aria-hidden="true"><p>Atendimento com hora marcada</p></div>
+</section>
+
+<style>
+.sec{padding-block:80px}
+.two{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px;align-items:start}
+.two h2{font-size:clamp(36px,5vw,56px);line-height:1.05}
+.two .sub{color:var(--mute);margin:16px 0 0;max-width:34ch}
+.stick{position:sticky;top:24px}
+.acc{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.acc li{border-bottom:1px solid var(--line)}
+.acc-h{all:unset;box-sizing:border-box;display:flex;width:100%;justify-content:space-between;align-items:baseline;gap:20px;padding:24px 0;cursor:pointer;font-family:var(--fd);font-size:28px}
+.acc-h:focus-visible{outline:2px solid var(--skin);outline-offset:2px}
+.acc-h .pr{font-family:var(--fb);font-size:16px;color:var(--skin);white-space:nowrap}
+.acc-h[aria-expanded="true"]{color:var(--skin)}
+.acc-b{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease}
+.acc-b>div{overflow:hidden}
+.acc-b.open{grid-template-rows:1fr}
+.acc-b p{margin:0 0 16px;color:var(--mute);max-width:46ch}
+.acc-b .d{display:flex;flex-wrap:wrap;align-items:center;gap:16px;padding-bottom:26px}
+.acc-b .t{color:var(--ink);font-size:15px}
+@media (max-width:860px){.two{grid-template-columns:1fr;gap:28px}.stick{position:static}.acc-h{font-size:24px}}
+</style>
+<section class="wrap sec" id="servicos">
+  <div class="two">
+    <div class="stick">
+      <h2>O que a gente faz</h2>
+      <p class="sub">Todo atendimento começa com uma avaliação rápida da sua pele. Valores de exemplo.</p>
+    </div>
+    <ul class="acc" id="acc">
+      <li><button class="acc-h" type="button" aria-expanded="true" aria-controls="p0"><span>Limpeza de pele</span><span class="pr">a partir de R$ 120</span></button><div class="acc-b open" id="p0"><div><p>Higienização profunda, extração e máscara calmante para uma pele mais uniforme e confortável.</p><div class="d"><span class="t">Cerca de 60 minutos</span><button class="btn ghost pick" type="button" data-s="Limpeza de pele">Agendar este serviço</button></div></div></div></li>
+      <li><button class="acc-h" type="button" aria-expanded="false" aria-controls="p1"><span>Peeling</span><span class="pr">a partir de R$ 180</span></button><div class="acc-b" id="p1"><div><p>Renovação da camada superficial da pele, indicada para manchas, textura irregular e falta de viço.</p><div class="d"><span class="t">Cerca de 45 minutos</span><button class="btn ghost pick" type="button" data-s="Peeling">Agendar este serviço</button></div></div></div></li>
+      <li><button class="acc-h" type="button" aria-expanded="false" aria-controls="p2"><span>Drenagem linfática</span><span class="pr">a partir de R$ 110</span></button><div class="acc-b" id="p2"><div><p>Massagem suave que ajuda a reduzir o inchaço e a sensação de peso nas pernas e no corpo.</p><div class="d"><span class="t">Cerca de 60 minutos</span><button class="btn ghost pick" type="button" data-s="Drenagem linfática">Agendar este serviço</button></div></div></div></li>
+      <li><button class="acc-h" type="button" aria-expanded="false" aria-controls="p3"><span>Massagem modeladora</span><span class="pr">a partir de R$ 130</span></button><div class="acc-b" id="p3"><div><p>Técnica firme para contorno corporal, circulação e redução de medidas.</p><div class="d"><span class="t">Cerca de 50 minutos</span><button class="btn ghost pick" type="button" data-s="Massagem modeladora">Agendar este serviço</button></div></div></div></li>
+      <li><button class="acc-h" type="button" aria-expanded="false" aria-controls="p4"><span>Design de sobrancelhas</span><span class="pr">a partir de R$ 45</span></button><div class="acc-b" id="p4"><div><p>Desenho de acordo com o formato do seu rosto, com limpeza e acabamento.</p><div class="d"><span class="t">Cerca de 30 minutos</span><button class="btn ghost pick" type="button" data-s="Design de sobrancelhas">Agendar este serviço</button></div></div></div></li>
+      <li><button class="acc-h" type="button" aria-expanded="false" aria-controls="p5"><span>Revitalização facial</span><span class="pr">a partir de R$ 160</span></button><div class="acc-b" id="p5"><div><p>Protocolo de hidratação e firmeza para o rosto, com produtos escolhidos para o seu tipo de pele.</p><div class="d"><span class="t">Cerca de 60 minutos</span><button class="btn ghost pick" type="button" data-s="Revitalização facial">Agendar este serviço</button></div></div></div></li>
+    </ul>
   </div>
 </section>
 
 <style>
-.sec{padding-block:72px;border-top:1px solid var(--line)}
-.sec h2{font-size:clamp(34px,5vw,52px);margin-bottom:10px}
-.sub{color:var(--mute);max-width:52ch;margin:0 0 40px}
-.list{margin:0;padding:0;list-style:none}
-.list li{display:grid;grid-template-columns:1fr auto;gap:6px 24px;padding:22px 0;border-bottom:1px solid var(--line)}
-.list h3{font-size:28px}
-.list p{grid-column:1;margin:0;color:var(--mute);max-width:56ch}
-.list .pr{grid-row:1/3;grid-column:2;text-align:right;font-family:var(--fd);font-size:28px;color:var(--gold);align-self:start}
-.list .pr small{display:block;font-family:var(--fb);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
-@media (max-width:560px){.list li{grid-template-columns:1fr}.list .pr{grid-row:auto;grid-column:1;text-align:left}}
-</style>
-<section class="wrap sec" id="servicos">
-  <h2>Serviços</h2>
-  <p class="sub">Valores de exemplo. Todo atendimento começa com uma avaliação rápida da sua pele.</p>
-  <ul class="list">
-    <li><h3>Limpeza de pele</h3><p>Higienização profunda, extração e máscara calmante. Cerca de 60 minutos.</p><div class="pr"><small>a partir de</small>R$ 120</div></li>
-    <li><h3>Peeling</h3><p>Renovação da pele para manchas, textura e viço. Cerca de 45 minutos.</p><div class="pr"><small>a partir de</small>R$ 180</div></li>
-    <li><h3>Drenagem linfática</h3><p>Massagem suave para reduzir inchaço e a sensação de peso. Cerca de 60 minutos.</p><div class="pr"><small>a partir de</small>R$ 110</div></li>
-    <li><h3>Massagem modeladora</h3><p>Técnica firme para contorno corporal e circulação. Cerca de 50 minutos.</p><div class="pr"><small>a partir de</small>R$ 130</div></li>
-    <li><h3>Design de sobrancelhas</h3><p>Desenho de acordo com o formato do seu rosto. Cerca de 30 minutos.</p><div class="pr"><small>a partir de</small>R$ 45</div></li>
-    <li><h3>Revitalização facial</h3><p>Protocolo de hidratação e firmeza para o rosto. Cerca de 60 minutos.</p><div class="pr"><small>a partir de</small>R$ 160</div></li>
-  </ul>
-</section>
-
-<style>
-.book{display:grid;grid-template-columns:.85fr 1.15fr;gap:48px}
+.book{background:var(--surf);border-radius:28px;padding:56px;display:grid;grid-template-columns:.85fr 1.15fr;gap:56px}
+.book h2{font-size:clamp(34px,4.6vw,52px);line-height:1.05}
+.book .sub{color:var(--mute);margin:16px 0 0;max-width:34ch}
 form{display:grid;gap:20px}
-label,.lab{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
-input,select{width:100%;font:inherit;color:var(--ink);background:var(--surf);border:1px solid var(--line);border-radius:2px;padding:13px 14px;min-height:50px}
+label,.lab{display:block;font-size:14px;font-weight:600;color:var(--skin);margin-bottom:8px}
+input,select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:13px 16px;min-height:52px}
 .slots{display:flex;flex-wrap:wrap;gap:8px}
-.slot{font:inherit;color:var(--ink);background:transparent;border:1px solid var(--line);padding:10px 18px;cursor:pointer;min-height:44px;border-radius:2px}
-.slot[aria-pressed="true"]{background:var(--gold);color:var(--gold-ink);border-color:var(--gold)}
+.slot{font:inherit;color:var(--ink);background:transparent;border:1px solid var(--line);padding:10px 18px;cursor:pointer;min-height:44px;border-radius:999px}
+.slot[aria-pressed="true"]{background:var(--skin);color:var(--ink-on-skin);border-color:var(--skin);font-weight:600}
 .send{width:100%}
 .send[aria-disabled="true"]{opacity:.4;pointer-events:none}
-.hint{font-size:13px;color:var(--mute);margin:0}
-@media (max-width:820px){.book{grid-template-columns:1fr;gap:28px}}
+.hint{font-size:14px;color:var(--mute);margin:0}
+@media (max-width:860px){.book{grid-template-columns:1fr;gap:28px;padding:28px 22px;border-radius:22px}}
 </style>
-<section class="wrap sec" id="agendar">
+<section class="wrap" id="agendar">
   <div class="book">
     <div>
-      <h2>Agende o seu horário</h2>
-      <p class="sub" style="margin:0">Escolha o serviço, o dia e o horário. A mensagem abre pronta no WhatsApp para você enviar.</p>
+      <h2>Escolha o horário</h2>
+      <p class="sub">Escolha o serviço, o dia e a hora. A mensagem abre pronta no WhatsApp da clínica, é só enviar.</p>
     </div>
     <form id="f" onsubmit="return false">
       <div><label for="svc">Serviço</label>
@@ -127,41 +135,59 @@ input,select{width:100%;font:inherit;color:var(--ink);background:var(--surf);bor
       <div><label for="dia">Dia</label><input type="date" id="dia"></div>
       <div><span class="lab" id="hl">Horário</span><div class="slots" role="group" aria-labelledby="hl" id="slots"></div></div>
       <div><label for="nome">Seu nome</label><input id="nome" autocomplete="name" placeholder="Como podemos te chamar?"></div>
-      <a class="btn fill send" id="go" href="#" target="_blank" rel="noopener" aria-disabled="true">Confirmar pelo WhatsApp</a>
-      <p class="hint" id="hint">Preencha o dia, o horário e o seu nome.</p>
+      <a class="btn fill send" id="go" href="#" target="_blank" rel="noopener" aria-disabled="true">Enviar pelo WhatsApp</a>
+      <p class="hint" id="hint">Informe o dia, o horário e o seu nome para continuar.</p>
     </form>
   </div>
 </section>
 
 <style>
-.loc{display:grid;grid-template-columns:1fr 1fr;gap:48px}
-.loc h3{font-size:26px;margin-bottom:12px}
+.loc{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px;align-items:start}
+.loc h2{font-size:clamp(36px,5vw,56px);line-height:1.05}
+.loc .grp{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.loc h3{font-size:24px;margin-bottom:12px}
 .loc p{margin:6px 0;color:var(--mute)}
 .loc strong{color:var(--ink);font-weight:500}
-table{border-collapse:collapse;width:100%}
-td{padding:9px 0;border-bottom:1px solid var(--line);color:var(--mute)}
-td:last-child{text-align:right;color:var(--ink)}
-@media (max-width:700px){.loc{grid-template-columns:1fr;gap:32px}}
+.loc dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 20px;color:var(--mute)}
+.loc dd{margin:0;color:var(--ink);text-align:right}
+@media (max-width:860px){.loc{grid-template-columns:1fr;gap:28px}.loc .grp{grid-template-columns:1fr;gap:28px}}
 </style>
-<section class="wrap sec" id="local">
-  <h2>Contato</h2>
-  <p class="sub">Endereço, telefone e horários de exemplo.</p>
+<section class="wrap sec" id="contato">
   <div class="loc">
-    <div><h3>Endereço</h3><p><strong>Av. Exemplo, 123, Centro</strong></p><p>Sala 4, ao lado da farmácia</p><p>WhatsApp: (34) 90000-0000</p></div>
-    <div><h3>Horário de atendimento</h3><table><tr><td>Segunda a sexta</td><td>9h às 19h</td></tr><tr><td>Sábado</td><td>9h às 14h</td></tr><tr><td>Domingo</td><td>Fechado</td></tr></table></div>
+    <h2>Venha nos visitar</h2>
+    <div class="grp">
+      <div><h3>Endereço</h3><p><strong>Av. Exemplo, 123, Centro</strong></p><p>Sala 4, ao lado da farmácia</p><p>WhatsApp (34) 90000-0000</p></div>
+      <div><h3>Horários</h3><dl><dt>Segunda a sexta</dt><dd>9h às 19h</dd><dt>Sábado</dt><dd>9h às 14h</dd><dt>Domingo</dt><dd>Fechado</dd></dl></div>
+    </div>
   </div>
 </section>
 </main>
 
 <style>
-footer{border-top:1px solid var(--line);padding:28px 0 44px;color:var(--mute);font-size:14px}
+footer{border-top:1px solid var(--line);padding-block:28px 44px;color:var(--mute);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 </style>
-<footer><div class="wrap"><span>Prévia para Clínica Dra. Vanessa Melo. Conteúdo de exemplo.</span><span>Site e agendamento por Leonardo Moraes</span></div></footer>
+<footer><div class="wrap"><span>Prévia criada para Clínica Dra. Vanessa Melo. Conteúdo de exemplo.</span><span>Site e agendamento por Leonardo Moraes</span></div></footer>
 
 <script>
 (function(){
   var NUM='5534900000000';
+  /* acordeão de serviços */
+  var heads=document.querySelectorAll('.acc-h');
+  heads.forEach(function(h){
+    h.addEventListener('click',function(){
+      var open=h.getAttribute('aria-expanded')==='true';
+      heads.forEach(function(x){
+        x.setAttribute('aria-expanded','false');
+        document.getElementById(x.getAttribute('aria-controls')).classList.remove('open');
+      });
+      if(!open){
+        h.setAttribute('aria-expanded','true');
+        document.getElementById(h.getAttribute('aria-controls')).classList.add('open');
+      }
+    });
+  });
+  /* horários */
   var horas=['09:00','10:00','11:00','13:30','15:00','16:30','18:00'];
   var sel=null,slots=document.getElementById('slots');
   horas.forEach(function(h){
@@ -184,15 +210,23 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
       var t='Olá! Sou '+nome.value.trim()+'. Gostaria de agendar '+svc.value+' no dia '+fmt(dia.value)+' às '+sel+'. Pode confirmar?';
       go.href='https://wa.me/'+NUM+'?text='+encodeURIComponent(t);
       go.setAttribute('aria-disabled','false');
-      hint.textContent='Pronto. A mensagem abre no WhatsApp para você enviar.';
+      hint.textContent='Tudo certo. A mensagem abre no WhatsApp para você enviar.';
     }else{
       go.href='#';go.setAttribute('aria-disabled','true');
-      hint.textContent='Preencha o dia, o horário e o seu nome.';
+      hint.textContent='Informe o dia, o horário e o seu nome para continuar.';
     }
   }
   [dia,svc].forEach(function(e){e.addEventListener('change',up)});
   nome.addEventListener('input',up);
   go.addEventListener('click',function(e){if(go.getAttribute('aria-disabled')==='true')e.preventDefault()});
+  /* "Agendar este serviço" preenche o formulário */
+  document.querySelectorAll('.pick').forEach(function(b){
+    b.addEventListener('click',function(){
+      svc.value=b.getAttribute('data-s');up();
+      document.getElementById('agendar').scrollIntoView({behavior:'smooth'});
+      setTimeout(function(){try{dia.focus({preventScroll:true})}catch(e){}},500);
+    });
+  });
 })();
 </script>
 </body>
