@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Prévia de site para Studio Personal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Concreto claro, preto-tinta e laranja de treino. A peça memorável é a semana de treino em barras, que também monta a mensagem de WhatsApp. */
+:root{--bg:#ecece8;--ink:#121212;--mute:#575750;--line:#cfcfc8;--acc:#ff4f1f;--acc-d:#d93a0d;--dark:#161616;--soft:#dcdcd5;--fd:'Barlow Condensed',Impact,sans-serif;--fb:'Barlow',system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{overflow-x:clip;margin:0;background:var(--bg);color:var(--ink);font-family:var(--fb);font-size:17px;line-height:1.55}
+h1,h2,h3{font-family:var(--fd);font-weight:800;text-transform:uppercase;line-height:.98;letter-spacing:.005em;margin:0}
+p{margin:0}
+.wrap{width:min(1140px,100% - 48px);margin-inline:auto}
+@media (max-width:520px){.wrap{width:calc(100% - 34px)}}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;font:700 20px var(--fd);text-transform:uppercase;letter-spacing:.03em;text-decoration:none;cursor:pointer;border:2px solid transparent;border-radius:4px}
+.btn.fill{background:var(--acc);color:#fff}
+.btn.fill:hover{background:var(--acc-d)}
+.btn.line{border-color:var(--ink);color:var(--ink);background:transparent}
+.btn.line:hover{background:var(--ink);color:#fff}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.dark :focus-visible{outline-color:#fff}
+header.top{position:sticky;top:0;z-index:10;background:rgba(236,236,232,.94);backdrop-filter:blur(8px);border-bottom:2px solid var(--ink)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:66px}
+.logo{font:800 25px var(--fd);text-transform:uppercase;color:var(--ink);text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:60vw}
+nav{display:flex;align-items:center;gap:26px}
+nav a:not(.btn){color:var(--mute);text-decoration:none;font-weight:600;font-size:15px}
+nav a:not(.btn):hover{color:var(--ink)}
+nav .btn{min-height:42px;padding:0 18px;font-size:17px}
+@media (max-width:760px){nav a:not(.btn){display:none}}
+
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding-block:56px 84px}
+.hero h1{font-size:clamp(54px,9vw,120px)}
+.hero h1 em{font-style:normal;color:var(--acc)}
+.hero .lead{font-size:20px;color:var(--mute);max-width:40ch;margin:24px 0 32px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.week{background:var(--dark);color:#fff;border-radius:6px;padding:28px 26px 22px}
+.week h3{font-size:26px;margin-bottom:4px}
+.week .sub{color:#b8b8b0;font-size:15px;margin-bottom:22px}
+.bars{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;align-items:end;height:240px}
+.col{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:8px}
+.bar{width:100%;border-radius:3px 3px 0 0;transform-origin:bottom;animation:grow .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*90ms + 150ms)}
+.bar.t{background:var(--acc)}
+.bar.l{background:#7d7d76}
+.bar.r{background:transparent;border:2px dashed #55554f;border-bottom:0}
+.col b{font:700 17px var(--fd);letter-spacing:.04em;color:#e8e8e0}
+.col span{font-size:12px;color:#a8a8a0;margin-top:-6px}
+.leg{display:flex;gap:18px;flex-wrap:wrap;margin-top:18px;font-size:14px;color:#b8b8b0}
+.leg i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:7px;vertical-align:-1px}
+@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.hero>*{min-width:0}
+@media (max-width:860px){.hero{grid-template-columns:minmax(0,1fr);gap:34px;padding-block:30px 56px}.bars{height:190px}}
+@media (max-width:520px){.week{padding:22px 16px 18px}.bars{gap:5px}.col span{display:none}.col b{font-size:15px}.week h3{font-size:24px}nav .btn{white-space:nowrap;padding:0 12px;font-size:16px;min-height:40px}.logo{font-size:21px;max-width:52vw}.hero h1{font-size:clamp(48px,14vw,80px)}}
+
+.sec{padding-block:84px}
+.head{margin-bottom:38px}
+.head h2{font-size:clamp(40px,6vw,72px);max-width:16ch}
+.head p{color:var(--mute);margin-top:14px;max-width:50ch;font-size:18px}
+.mods{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.mod{all:unset;box-sizing:border-box;width:100%;min-width:0;cursor:pointer;display:flex;flex-direction:column;gap:10px;background:#f6f6f2;border:2px solid var(--ink);border-radius:6px;padding:24px;min-height:200px;transition:background .15s,transform .15s}
+.mod:hover{background:#fff;transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--ink)}
+.mod:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.mod h3{font-size:34px}
+.mod p{color:var(--mute);flex:1;font-size:16px}
+.mod .go{font:700 18px var(--fd);text-transform:uppercase;letter-spacing:.04em;color:var(--acc-d)}
+@media (max-width:900px){.mods{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.mods{grid-template-columns:minmax(0,1fr)}.mod{min-height:0}}
+
+.dark{background:var(--dark);color:#f2f2ec}
+.dark .head p{color:#b8b8b0}
+.etapas{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:0;counter-reset:e;border-top:2px solid var(--acc)}
+.etapas li{counter-increment:e;padding:26px 22px 8px 0}
+.etapas li::before{content:counter(e,decimal-leading-zero);display:block;font:800 64px var(--fd);color:var(--acc);line-height:1;margin-bottom:12px}
+.etapas h3{font-size:28px;margin-bottom:8px;color:#fff}
+.etapas p{color:#b8b8b0;font-size:16px}
+@media (max-width:900px){.etapas{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.etapas{grid-template-columns:1fr}}
+
+.faqs{max-width:780px}
+details{border-bottom:2px solid var(--ink)}
+details:first-of-type{border-top:2px solid var(--ink)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;padding:22px 0;font:800 28px var(--fd);text-transform:uppercase}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:34px;line-height:.9;color:var(--acc)}
+details[open] summary::after{content:"\2212"}
+details p{color:var(--mute);padding:0 0 22px;max-width:60ch}
+
+.book{background:#f6f6f2;border:2px solid var(--ink);border-radius:6px;padding:48px;display:grid;grid-template-columns:.8fr 1.2fr;gap:52px;box-shadow:10px 10px 0 var(--ink)}
+.book h2{font-size:clamp(40px,5.4vw,64px)}
+.book .sub{color:var(--mute);margin-top:14px;max-width:34ch}
+form{display:grid;gap:22px}
+label,.lab{display:block;font:700 18px var(--fd);text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px}
+input,select{width:100%;font:inherit;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:4px;padding:12px 14px;min-height:52px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:700 19px var(--fd);text-transform:uppercase;letter-spacing:.03em;color:var(--ink);background:#fff;border:2px solid var(--ink);padding:8px 16px;cursor:pointer;min-height:46px;border-radius:4px}
+.chip[aria-pressed="true"]{background:var(--acc);border-color:var(--ink);color:#fff}
+.send{width:100%}
+.send[aria-disabled="true"]{opacity:.4;pointer-events:none}
+.hint{font-size:14px;color:var(--mute)}
+@media (max-width:860px){.book{grid-template-columns:1fr;gap:26px;padding:26px 18px;box-shadow:6px 6px 0 var(--ink)}}
+
+.loc{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px}
+.loc h2{font-size:clamp(40px,6vw,72px)}
+.loc .grp{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.loc h3{font-size:30px;margin-bottom:10px}
+.loc p{color:var(--mute);margin:4px 0}
+.loc strong{color:var(--ink);font-weight:600}
+.loc dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 18px;color:var(--mute)}
+.loc dd{margin:0;color:var(--ink);text-align:right}
+@media (max-width:860px){.loc,.loc .grp{grid-template-columns:1fr;gap:26px}}
+footer{border-top:2px solid var(--ink);padding-block:26px 96px;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+.wa{position:fixed;right:16px;bottom:16px;z-index:9;display:inline-flex;align-items:center;gap:10px;background:var(--acc);color:#fff;text-decoration:none;font:700 19px var(--fd);text-transform:uppercase;letter-spacing:.03em;border-radius:4px;padding:12px 20px 12px 16px;box-shadow:4px 4px 0 var(--ink);opacity:0;pointer-events:none;transition:opacity .25s}
+.wa.on{opacity:1;pointer-events:auto}
+.wa svg{width:20px;height:20px}
+@media (prefers-reduced-motion:reduce){.bar{animation:none}html{scroll-behavior:auto}.mod{transition:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#topo">Studio Personal</a>
+  <nav><a href="#treinos">Treinos</a><a href="#como">Como começa</a><a href="#duvidas">Dúvidas</a><a href="#contato">Contato</a><a class="btn fill" href="#agendar">Quero começar</a></nav>
+</div></header>
+<main id="topo">
+<section class="wrap hero">
+  <div>
+    <h1>Treino que cabe na sua <em>semana.</em></h1>
+    <p class="lead">Acompanhamento individual, com plano feito para o seu objetivo e para os dias em que você consegue treinar.</p>
+    <div class="cta"><a class="btn fill" href="#agendar">Montar minha semana</a><a class="btn line" href="#treinos">Ver treinos</a></div>
+  </div>
+  <div class="week" aria-label="Exemplo de semana de treino">
+    <h3>Sua semana de treino</h3>
+    <p class="sub">Exemplo de plano para 4 dias</p>
+    <div class="bars">
+      <div class="col"><div class="bar t" style="--i:0;height:82%"></div><b>SEG</b><span>Treino A</span></div>
+      <div class="col"><div class="bar l" style="--i:1;height:38%"></div><b>TER</b><span>Leve</span></div>
+      <div class="col"><div class="bar t" style="--i:2;height:92%"></div><b>QUA</b><span>Treino B</span></div>
+      <div class="col"><div class="bar r" style="--i:3;height:20%"></div><b>QUI</b><span>Descanso</span></div>
+      <div class="col"><div class="bar t" style="--i:4;height:74%"></div><b>SEX</b><span>Treino C</span></div>
+      <div class="col"><div class="bar t" style="--i:5;height:100%"></div><b>SÁB</b><span>Treino D</span></div>
+      <div class="col"><div class="bar r" style="--i:6;height:20%"></div><b>DOM</b><span>Descanso</span></div>
+    </div>
+    <div class="leg"><span><i style="background:var(--acc)"></i>Treino</span><span><i style="background:#7d7d76"></i>Leve</span><span><i style="border:2px dashed #55554f"></i>Descanso</span></div>
+  </div>
+</section>
+
+<section class="wrap sec" id="treinos" style="padding-top:20px">
+  <div class="head"><h2>Qual é o seu objetivo?</h2><p>Toque em um objetivo para começar a montar a sua semana. Conteúdo de exemplo.</p></div>
+  <div class="mods">
+    <button class="mod pick" type="button" data-s="Emagrecimento"><h3>Emagrecimento</h3><p>Treino e rotina para perder gordura de forma sustentável, sem dieta radical.</p><span class="go">Escolher</span></button>
+    <button class="mod pick" type="button" data-s="Ganho de massa"><h3>Ganho de massa</h3><p>Progressão de cargas e acompanhamento da técnica para evoluir com segurança.</p><span class="go">Escolher</span></button>
+    <button class="mod pick" type="button" data-s="Condicionamento"><h3>Condicionamento</h3><p>Mais fôlego e disposição para o dia a dia, com treino funcional e variado.</p><span class="go">Escolher</span></button>
+    <button class="mod pick" type="button" data-s="Voltar a treinar"><h3>Voltar a treinar</h3><p>Retorno gradual para quem está parado há tempo ou nunca treinou.</p><span class="go">Escolher</span></button>
+    <button class="mod pick" type="button" data-s="Treino em dupla"><h3>Treino em dupla</h3><p>Treine com um amigo ou familiar, com plano para os dois no mesmo horário.</p><span class="go">Escolher</span></button>
+    <button class="mod pick" type="button" data-s="Mobilidade e postura"><h3>Mobilidade e postura</h3><p>Exercícios para soltar o corpo e melhorar a postura de quem passa o dia sentado.</p><span class="go">Escolher</span></button>
+  </div>
+</section>
+
+<div class="dark"><section class="wrap sec" id="como">
+  <div class="head"><h2>Como você começa</h2><p>Quatro passos, sem burocracia.</p></div>
+  <ol class="etapas">
+    <li><h3>Conversa</h3><p>Você conta seu objetivo, sua rotina e se tem alguma limitação.</p></li>
+    <li><h3>Avaliação</h3><p>Um primeiro encontro para entender seu ponto de partida.</p></li>
+    <li><h3>Plano</h3><p>Treino montado para os seus dias e o seu horário.</p></li>
+    <li><h3>Ajustes</h3><p>A cada ciclo, revisamos o treino e subimos a carga.</p></li>
+  </ol>
+</section></div>
+
+<section class="wrap sec" id="duvidas">
+  <div class="head"><h2>Dúvidas</h2><p>Respostas de exemplo, que serão trocadas pelas reais.</p></div>
+  <div class="faqs">
+    <details open><summary>Nunca treinei. Posso começar?</summary><p>Pode. O primeiro treino é leve e a carga sobe aos poucos, com a técnica acompanhada de perto.</p></details>
+    <details><summary>Quantas vezes por semana preciso treinar?</summary><p>Depende do objetivo e da sua rotina. A maioria começa com 3 dias e ajusta depois.</p></details>
+    <details><summary>Posso remarcar um treino?</summary><p>Pode, com aviso de até 12 horas antes, pelo mesmo WhatsApp.</p></details>
+    <details><summary>Quais formas de pagamento?</summary><p>Pix, cartão de débito e crédito, e dinheiro.</p></details>
+  </div>
+</section>
+
+<section class="wrap sec" id="agendar" style="padding-top:20px">
+  <div class="book">
+    <div><h2>Monte a sua semana</h2><p class="sub">Escolha o objetivo, os dias e o período. A mensagem abre pronta no WhatsApp, é só enviar.</p></div>
+    <form id="f" onsubmit="return false">
+      <div><label for="obj">Objetivo</label>
+        <select id="obj"><option>Emagrecimento</option><option>Ganho de massa</option><option>Condicionamento</option><option>Voltar a treinar</option><option>Treino em dupla</option><option>Mobilidade e postura</option></select></div>
+      <div><span class="lab" id="hd">Dias da semana</span><div class="chips" role="group" aria-labelledby="hd" id="dias"></div></div>
+      <div><span class="lab" id="hp">Período</span><div class="chips" role="group" aria-labelledby="hp" id="per"></div></div>
+      <div><label for="nome">Seu nome</label><input id="nome" autocomplete="name" placeholder="Como podemos te chamar?"></div>
+      <a class="btn fill send" id="go" href="#" target="_blank" rel="noopener" aria-disabled="true">Enviar pelo WhatsApp</a>
+      <p class="hint" id="hint">Escolha ao menos um dia, o período e informe o seu nome.</p>
+    </form>
+  </div>
+</section>
+
+<section class="wrap sec" id="contato" style="padding-top:20px">
+  <div class="loc">
+    <h2>Onde treinar</h2>
+    <div class="grp">
+      <div><h3>Endereço</h3><p><strong>Av. Exemplo, 123, Centro</strong></p><p>Uberlândia, MG</p><p>WhatsApp (34) 90000-0000</p></div>
+      <div><h3>Horários</h3><dl><dt>Segunda a sexta</dt><dd>6h às 21h</dd><dt>Sábado</dt><dd>8h às 12h</dd><dt>Domingo</dt><dd>Fechado</dd></dl></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><span>Prévia criada para Studio Personal. Conteúdo de exemplo.</span><span>Site e agendamento por Leonardo Moraes</span></div></footer>
+<a class="wa" id="wa" href="https://wa.me/5534900000000" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.6-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg>WhatsApp</a>
+<script>
+(function(){
+  var NUM='5534900000000';
+  var wa=document.getElementById('wa');
+  function vis(){wa.classList.toggle('on',window.scrollY>560)}
+  window.addEventListener('scroll',vis,{passive:true});vis();
+  var diasL=['Seg','Ter','Qua','Qui','Sex','Sáb'],perL=['Manhã','Tarde','Noite'];
+  var dias=document.getElementById('dias'),per=document.getElementById('per');
+  var selD=[],selP=null;
+  diasL.forEach(function(d){
+    var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=d;b.setAttribute('aria-pressed','false');
+    b.addEventListener('click',function(){
+      var on=b.getAttribute('aria-pressed')==='true';b.setAttribute('aria-pressed',on?'false':'true');
+      selD=diasL.filter(function(x,i){return dias.children[i].getAttribute('aria-pressed')==='true'});up();
+    });
+    dias.appendChild(b);
+  });
+  perL.forEach(function(p){
+    var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=p;b.setAttribute('aria-pressed','false');
+    b.addEventListener('click',function(){
+      selP=p;Array.prototype.forEach.call(per.children,function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});up();
+    });
+    per.appendChild(b);
+  });
+  var obj=document.getElementById('obj'),nome=document.getElementById('nome'),go=document.getElementById('go'),hint=document.getElementById('hint');
+  function up(){
+    var ok=selD.length&&selP&&nome.value.trim().length>1;
+    if(ok){
+      var t='Olá! Sou '+nome.value.trim()+'. Quero começar a treinar com foco em '+obj.value+'. Dias: '+selD.join(', ')+'. Período: '+selP.toLowerCase()+'. Pode me passar os horários e os valores?';
+      go.href='https://wa.me/'+NUM+'?text='+encodeURIComponent(t);
+      go.setAttribute('aria-disabled','false');
+      hint.textContent='Tudo certo. A mensagem abre no WhatsApp para você enviar.';
+    }else{
+      go.href='#';go.setAttribute('aria-disabled','true');
+      hint.textContent='Escolha ao menos um dia, o período e informe o seu nome.';
+    }
+  }
+  obj.addEventListener('change',up);nome.addEventListener('input',up);
+  go.addEventListener('click',function(e){if(go.getAttribute('aria-disabled')==='true')e.preventDefault()});
+  document.querySelectorAll('.pick').forEach(function(b){
+    b.addEventListener('click',function(){
+      obj.value=b.getAttribute('data-s');up();
+      document.getElementById('agendar').scrollIntoView({behavior:'smooth'});
+    });
+  });
+})();
+</script>
+</body>
+</html>
