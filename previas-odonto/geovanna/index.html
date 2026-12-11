@@ -319,6 +319,14 @@ footer a{color:var(--ameixa);font-weight:600}
 }
 @media (max-width:700px){.srv{grid-template-columns:1fr}.dh{grid-template-columns:1fr}.prog li{font-size:12.5px}}
 @media (max-width:560px){.ag-card{border-radius:30px}.slots{grid-template-columns:repeat(3,1fr)}}
+
+/* ajustes de responsividade */
+.lista{min-width:0}
+.lista button{min-width:0;overflow-wrap:anywhere}
+@media (max-width:860px){.lista{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:380px){.lista{grid-template-columns:minmax(0,1fr)}.ag-main{padding:28px 18px}.ag-lado{padding:32px 22px}}
+footer a{display:inline-block;padding:10px 0}
+@media (hover:none){.cal button,.slots button,.srv button{min-height:44px}}
 </style>
 </head>
 <body>
